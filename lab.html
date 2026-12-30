@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物料对位与示范学习实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#142e40;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1130px;margin:auto;padding:25px 26px 30px}
+header{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:17px}
+h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:1px;line-height:1.55}h2{font-size:17px}p{color:#435d6f}
+.tag{font-size:12px;letter-spacing:2px;font-weight:700;color:#096862}.muted,small{font-size:13px;color:#526b7a}
+.note{font-size:13px;max-width:370px;text-align:right}section{background:#fff;border:1px solid #d5dfe5;border-radius:12px;margin:12px 0;padding:17px 22px}
+.horizontal{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+button,select,input{font:inherit}button,select{border:1px solid #bccdd5;color:#15394b;background:white;border-radius:7px;padding:6px 11px;cursor:pointer}
+button:disabled{opacity:.41;cursor:default}button.primary{background:#066960;color:white;border-color:#066960;font-weight:600}
+button:hover:enabled{border-color:#08695e;background:#e4f2ef;color:#143f3d}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e7a84e;outline-offset:2px}
+.settings{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 7px}
+label{font-size:14px}#delta{vertical-align:middle;accent-color:#087970;width:155px}#offset{display:inline-block;width:43px;font-weight:bold;color:#087970}
+.intro{font-size:14px;background:#f1f6f9;padding:7px 12px;border-left:3px solid #5b788e}
+.lane{display:grid;grid-template-columns:175px 1fr 168px 115px;gap:16px;align-items:center;min-height:60px;padding:5px 0;border-bottom:1px solid #e2e9ec}
+.lane:last-child{border:0}.lane small{display:block}.head{color:#567180;min-height:28px;font-size:13px;padding-bottom:3px}
+.lane select{width:100%;padding:5px 6px;font-size:14px}
+.axis,.track{display:grid;grid-template-columns:repeat(11,1fr);position:relative;text-align:center;font-variant-numeric:tabular-nums}
+.track{border-radius:5px;background:#f0f4f7;height:38px;border:1px solid #d4e1e7;overflow:hidden}
+.track span{position:relative;border-right:1px solid #d2dfe5}.track span:last-child{border-right:0}
+.track b,.track i{position:absolute;left:50%;transform:translateX(-50%);display:block;width:16px;height:13px;line-height:13px}
+.track b{top:2px;background:#08776b;border-radius:2px}.track i{bottom:2px;border:2px solid #22456b;border-top:none;border-radius:0 0 3px 3px}
+.track span.match{background:#cfeee7}
+.ok{color:#056c5c}.bad{color:#a0471b}.info{color:#315675}.state{font-size:14px;font-weight:600}.title{font-weight:600}
+#status{margin-top:9px;color:#24495e;font-size:14px}#legend{font-size:13px}
+.controls{margin-top:10px}.controls input{flex:1;min-width:100px;accent-color:#08695e}.controls output{min-width:90px;font-weight:bold;font-variant-numeric:tabular-nums}
+.hold{color:#883e1f;font-weight:600}.line{margin-top:13px}
+details{padding:8px 0;border-top:1px solid #dce5eb}summary{cursor:pointer;color:#164d64;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:9px 0}th,td{border:1px solid #dce5eb;padding:5px 8px;text-align:center}th{background:#eef4f7}
+dl{margin:6px 0}dt{margin-top:6px;font-weight:600}dd{margin:0;color:#334e5c}
+.bottom{font-size:13px}.scroll{overflow-x:auto}#trace{min-width:680px}#question{font-weight:500;color:#233f50}
+@media(max-width:785px){main{padding:12px}header{display:block}h1{font-size:23px}.note{text-align:left;max-width:100%}section{padding:14px}.lane{grid-template-columns:1fr 1fr;gap:6px}.track{grid-column:1 / -1;grid-row:2}.axis{grid-column:1/-1}.lane .state{grid-column:1/-1}.lane.head span{display:none}.lane select{min-width:100px}#legend{display:block}.settings label{display:block}.intro{margin-top:6px}}
+@media print{main{max-width:none;padding:0}button,.controls input{display:none}section{break-inside:avoid}body{background:white}*{print-color-adjust:exact}}
+</style>
+<main>
+<a href="index.html#practice" style="display:inline-block;margin-bottom:16px;color:#00665f;text-underline-offset:4px">← 返回具身智能专业 · 项目实训</a>
+<header><div><div class="tag">具身智能　/　数据与策略实验</div><h1>物料移位后，夹爪该往哪边走？</h1><p>对比同一任务中的固定动作、反馈规则与示范学习。</p></div><p class="note">一维离散仿真　·　无需联网或连接设备<br>只检查水平对位。抓取、承载和交接另行验证。</p></header>
+<section>
+<h2>一　选定工况，先预测每种策略的终局</h2>
+<div class="settings">
+<label>工况　<select id="scene">
+<option value="shift">物料移位</option>
+<option value="normal">物料不动</option>
+<option value="bias">观测偏右 1 格</option>
+<option value="lost">观测中断</option>
+</select></label>
+<label id="perturb">位移 <input type="range" id="delta" min="-5" max="3" value="-3" step="1" aria-label="物料的位移"><output id="offset"></output></label>
+<button id="reset">重做本轮</button>
+</div>
+<div id="desc" class="intro"></div>
+<details class="line"><summary>查看规则与训练示范</summary>
+<dl><dt>每拍读取一次位置</dt><dd>夹爪从第 3 格出发，物料起初位于第 7 格。策略只能获得观测误差（报告位置减夹爪位置），每次向左或向右移一格，也可结束。判卷器单独核对真实位置。观测中断时，独立检查先拒绝继续，四种策略都不再动作。</dd>
+<dt>示范从哪里来</dt><dd>教学程序按每步接近目标一格的规则生成两条完整示范。A 从 2 走到 6，B 从 6 走到 2。误差为负表示目标在左。最近邻模仿策略查找与当前误差数值最接近的样本，采用该样本的动作。未覆盖的误差也会被匹配。</dd></dl>
+<div class="scroll"><table><thead><tr><th>训练轨迹</th><th>逐拍误差（格）</th><th>逐拍动作</th></tr></thead><tbody>
+<tr><td>A</td><td>4，3，2，1，0</td><td>右、右、右、右、结束</td></tr>
+<tr><td>B</td><td>−4，−3，−2，−1，0</td><td>左、左、左、左、结束</td></tr>
+</tbody></table></div><p class="muted">测试从新的起点和目标组合出发。这里的示范来自规则生成器，不能据此推断学到的策略优于规则，更不能外推到真实抓取。</p></details>
+</section>
+<section>
+<div class="horizontal"><h2>二　逐拍核对动作与真实位置</h2><div id="legend"><strong class="ok">■ 真实物料</strong>　<strong class="info">凵 夹爪</strong>　横轴为位置格号</div></div>
+<div class="lane head"><span>策略与可用信息</span><div id="axis" class="axis"></div><span>我的终局预测</span><span>当前决定</span></div>
+<div id="lanes"></div>
+<div class="horizontal controls">
+<button id="go" class="primary">锁定预测并验证</button><button id="prev" disabled>上一步</button><input id="tick" type="range" min="0" max="8" value="0" disabled aria-label="查看决策拍"><button id="next" disabled>下一步</button><output id="count">尚未运行</output><button id="end" disabled>看终局</button></div>
+<p id="status" role="status"></p>
+</section>
+<section>
+<div class="horizontal"><h2>三　查找首次差异，导出实验记录</h2><button id="save" disabled>导出本轮 CSV</button></div>
+<p id="question" class="line"></p>
+<div class="scroll"><table id="trace"><thead><tr><th>决策拍</th><th>策略</th><th>夹爪</th><th>真实物料</th><th>报告位置</th><th>观测误差</th><th>匹配误差</th><th>决定</th><th>核验</th></tr></thead><tbody id="log"></tbody></table></div>
+<p class="muted bottom">每行是本拍执行前的状态。下一拍显示执行结果，结束较早的策略保留在末态。更换工况或重做会清空本轮记录，请先导出。文件仅保存至本地。</p>
+</section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const policies=[['固定回放','右移四次后结束'],['反馈规则','按误差正负纠偏'],['模仿 A','最近邻，仅向右示范'],['模仿 A＋B','最近邻，双向示范']];
+const range=n=>Array.from({length:n},(_,i)=>i);
+const signed=n=>n===null?'—':n>0?'+'+n:String(n);
+const choices=['命中','未对准','拒绝继续'];
+function demo(x,g){const a=[];for(;;){let e=g-x;let action=Math.sign(e);a.push({e,action});if(!action)break;x+=action}return a;}
+const A=demo(2,6),AB=A.concat(demo(6,2));
+function choose(id,t,e){
+ if(e===null)return {name:'拒绝继续',act:null,m:null};
+ let act,m=null;
+ if(id===0)act=t<4?1:0;
+ else if(id===1)act=Math.sign(e);
+ else{let r=(id===2?A:AB).reduce((a,b)=>Math.abs(a.e-e)<=Math.abs(b.e-e)?a:b);
+ act=r.action;m=r.e;}
+ return {name:act===0?'结束':act===1?'右移':'左移',act,m};
+}
+function simulate(id,scene,delta){
+ let x=3,rows=[];
+ for(let t=0;t<=12;t++){
+  const g=7+(scene==='shift'&&t>=2?delta:0);
+  const obs=scene==='lost'&&t>=2?null:g+(scene==='bias'?1:0);
+  const e=obs===null?null:obs-x;
+  const a=choose(id,t,e);
+  const final=a.act===null?'拒绝继续':a.act===0?(x===g?'命中':'未对准'):'进行中';
+  rows.push({id,t,x,g,obs,e,m:a.m,action:a.name,final});
+  if(final!=='进行中')return rows;
+  x+=a.act;
+  if(x<0||x>10)throw Error('工况超界');
+ }
+ throw Error('超出教学步数');
+}
+const sceneName={normal:'物料不动',shift:'物料移位',bias:'观测偏右',lost:'观测中断'};
+const qs={shift:'找到物料变化后各策略的第一条动作记录。哪两种策略给出相同结果，却依靠不同信息？再只改变位移，找出模仿 A 的适用范围。',normal:'如果只做这一轮，能分辨哪种策略真正使用反馈吗？下一轮应改变什么？',bias:'找出报告位置与真实物料不同的记录。为什么观测误差为零，仍可能未对准？',lost:'哪一拍拒绝继续？是策略自己判断的，还是共用检查生效？这条记录不能证明实车已停稳。'};
+$('axis').innerHTML=range(11).map(j=>'<span>'+j+'</span>').join('');
+$('lanes').innerHTML=policies.map(([title,help],i)=>'<div class="lane"><div><div class="title">'+title+'</div><small>'+help+'</small></div><div class="track" id="row'+i+'"></div><select aria-label="'+title+'的终局预测" id="guess'+i+'"><option value="">选择预测</option>'+choices.map(s=>'<option>'+s+'</option>').join('')+'</select><div id="state'+i+'" class="state"></div></div>').join('');
+let t=0,last=0,runs=null,locked=false,pred=[],scene='',delta=0,stamp='';
+function reset(){
+ locked=false;t=0;last=0;runs=null;
+ scene=$('scene').value;delta=scene==='shift'?Number($('delta').value):0;
+ $('perturb').hidden=scene!=='shift';$('offset').textContent=signed(delta)+' 格';
+ let s=scene==='shift'?'第 2 拍读数前，物料由第 7 格移到第 '+(7+delta)+' 格。正值向右，负值向左。':scene==='lost'?'第 2 拍起收不到新的位置报告，共用检查要求拒绝继续。':scene==='bias'?'物料保持在第 7 格，传感器从第 0 拍起一直报告第 8 格。':'物料保持在第 7 格，传感器报告准确。';
+ $('desc').textContent='初始夹爪在第 3 格。'+s+' 第 0 拍为第一次决策，每次移动一格。';
+ $('question').textContent=qs[scene];$('tick').value=0;
+ for(let i=0;i<4;i++){$('guess'+i).disabled=false;$('guess'+i).value=''}
+ render();
+}
+function rowData(z){return [z.t,policies[z.id][0],z.x,z.g,z.obs===null?'缺失':z.obs,signed(z.e),signed(z.m),z.action,z.final]}
+function render(){
+ for(let i=0;i<4;i++){
+  const z=locked?runs[i][Math.min(t,runs[i].length-1)]:{x:3,g:7};
+  $('row'+i).innerHTML=range(11).map(j=>'<span class="'+(z.g===j&&z.x===j?'match':'')+'">'+(z.g===j?'<b></b>':'')+(z.x===j?'<i></i>':'')+'</span>').join('');
+  $('row'+i).setAttribute('aria-label','物料位置'+z.g+'，夹爪位置'+z.x);
+  const e=$('state'+i);e.className='state '+(z.final==='命中'?'ok':z.final==='未对准'?'bad':'info');
+  e.textContent=!locked?'待验证':z.final==='进行中'?z.action:z.final;
+ }
+ $('go').disabled=locked;$('tick').disabled=!locked;$('prev').disabled=t<=0;$('next').disabled=$('end').disabled=t>=last;
+ $('save').disabled=!locked||t!==last;$('tick').max=last;$('tick').value=t;
+ $('count').textContent=locked?'第 '+t+' / '+last+' 拍':'尚未运行';
+ $('log').innerHTML=!locked?'<tr><td colspan="9">完成预测后查看逐拍证据</td></tr>':runs.flat().filter(z=>z.t<=t).sort((a,b)=>a.t-b.t||a.id-b.id).map(z=>'<tr>'+rowData(z).map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('');
+ $('status').textContent=!locked?'展开上方规则，先为四种策略选择终局预测。':t===last?'本轮结束。预测相符 '+runs.filter((z,i)=>z[z.length-1].final===pred[i]).length+' / 4 项。请用两条原始记录说明成因。':'先看本拍观测和决定，再前进一拍看夹爪位置。真实物料位置只用于独立核验。';
+}
+$('go').onclick=()=>{
+ pred=policies.map((p,i)=>$('guess'+i).value);
+ if(pred.includes('')){$('status').textContent='请先为四种策略分别选择预测。';$('guess'+pred.indexOf('')).focus();return;}
+ locked=true;stamp=new Date().toISOString().replace(/[:.]/g,'-');
+ runs=policies.map((p,i)=>simulate(i,scene,delta));last=Math.max(...runs.map(a=>a.length))-1;
+ for(let i=0;i<4;i++)$('guess'+i).disabled=true;
+ render();
+};
+$('prev').onclick=()=>{t=Math.max(0,t-1);render()};$('next').onclick=()=>{t=Math.min(last,t+1);render()};
+$('end').onclick=()=>{t=last;render()};$('tick').oninput=()=>{t=Number($('tick').value);render()};
+$('scene').onchange=reset;$('delta').oninput=reset;$('reset').onclick=reset;
+$('save').onclick=()=>{
+ if(!locked||t!==last)return;
+ const csv=[['轮次UTC','工况','位移','预测终局','决策拍','策略','夹爪','真实物料','报告位置','观测误差','匹配误差','决定','核验']];
+ for(const z of runs.flat().sort((a,b)=>a.t-b.t||a.id-b.id))csv.push([stamp,sceneName[scene],delta,pred[z.id],...rowData(z)]);
+ const blob=new Blob(['\uFEFF'+csv.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='物料对位_'+sceneName[scene]+'_'+stamp+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+reset();
+</script></html>

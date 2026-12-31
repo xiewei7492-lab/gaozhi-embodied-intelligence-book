@@ -12,9 +12,9 @@
 
 ## 《具身智能概论与实践》教材视频说明
 
-[在线观看 1 分 37 秒介绍片](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/#video)　·　[下载视频](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/textbook.mp4)　·　[下载中文字幕](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/textbook.srt)
+[在线观看 2 分 17 秒介绍片](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/#video)　·　[下载视频](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/textbook.mp4)　·　[下载中文字幕](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/textbook.srt)
 
-从一张送水工单出发，比较比例与比例积分控制的速度响应，跟随激光测距记录建图，再看下方通道封闭时的停车和重新规划。影片用两组随书离线实验记录解释到站、签收与返航的区别。普通话合成旁白，配画面字幕及网页文字稿。
+影片跟踪一只空杯从取杯台到指定放杯点的全过程。用 J3 的路线复盘两次停车绕障，用 J7 检查缺少回执时的处置。把落点纵向偏差从 8 毫米改为 9 毫米，试着判断能否签收。片尾对比单向与双向示范。普通话合成旁白，配中文字幕、九段跳转和文字稿。动作示意和离线实验不代表实机验收。
 
 ## 六本系列教材建设规划
 

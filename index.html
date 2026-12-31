@@ -12,7 +12,13 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#092640">
 <link rel="stylesheet" href="major.css">
-</head>
+<style>
+.film .jumps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}
+.film .jumps button{font-size:14px;padding:6px 0;letter-spacing:0}
+.film .jumps button:focus-visible{outline:2px solid #087665;outline-offset:2px}
+@media (min-width:1031px){.film{grid-template-columns:minmax(0,1.85fr) minmax(340px,1fr)}}
+@media (max-width:355px){.film .jumps button{font-size:12px}}
+</style></head>
 <body id="top">
 <header><div class="wrap bar">
 <a class="brand" href="#top"><svg width="35" height="36" viewBox="0 0 42 42" aria-hidden="true"><path fill="#007a75" d="M21 1 40 11 21 21 2 11Z"/><path fill="#0b2943" d="M2 15 19 24v17L2 32Z"/><path fill="#00aca2" d="M23 24 40 15v17L23 41Z"/><circle cx="21" cy="11" r="4" fill="white"/></svg>具身智能专业</a>
@@ -25,7 +31,7 @@
 <div class="story">
 <div class="kicker">高等职业教育　/　专业建设方案</div>
 <h1>具身智能专业<br><em>教学体系</em></h1>
-<p>从轮速控制到自主配送，以《具身智能概论与实践》为专业基础课，衔接移动导航、视觉操作与示范学习。</p>
+<p>以《具身智能概论与实践》为专业基础课，从机械臂取杯到定点放杯，串联视觉感知、自主导航与示范学习。</p>
 <div class="actions"><a class="btn" href="#path">查看培养路径 <span>↓</span></a><a class="btn secondary" href="#video" id="watch"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M8 4 20 12 8 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>观看教材视频</a></div>
 </div>
 <figure class="robot">
@@ -65,30 +71,31 @@
 <section id="course" class="pale"><div class="wrap section">
 <div class="kicker">02　专业基础课</div>
 <h2>《具身智能概论与实践》</h2>
-<p class="intro">40次课，每次2学时。围绕同一辆小车，逐步解决测量、控制、定位和自主配送问题。</p>
+<p class="intro">40次课，每次2学时。用一张取放杯工单串起感知、控制、定位、避障与交付验收。</p>
 
 <div id="video" class="film" role="region" aria-label="教材视频说明">
 <div class="cinema">
-<video playsinline controls preload="none" poster="textbook-poster.jpg" width="1600" height="900" aria-label="具身智能概论与实践教材介绍，普通话合成旁白与画面字幕" src="textbook.mp4">浏览器无法播放时，可下载 MP4 观看。</video>
+<video playsinline controls preload="none" poster="textbook-poster.jpg?v=9536cccce7" width="1600" height="900" aria-label="具身智能概论与实践教材介绍，普通话合成旁白与画面字幕" src="textbook.mp4?v=9536cccce7">浏览器无法播放时，可下载 MP4 观看。</video>
 <p id="caption" aria-hidden="true"></p>
 </div>
 <div class="segments">
-<div class="kicker">教材视频　/　01:37</div>
-<h3>小车到站，算送达了吗？</h3>
-<p>跟着一次送水任务，看随书离线实验如何从轮速控制走到自主配送。</p>
-<div class="jumps" role="group" aria-label="按时间跳转到视频片段"><button type="button" data-second="0"><span>00:00</span>到站算送达吗</button><button type="button" data-second="14"><span>00:14</span>80 学时怎么学</button><button type="button" data-second="26"><span>00:26</span>轮速控制对比</button><button type="button" data-second="43"><span>00:43</span>雷达建图与定位</button><button type="button" data-second="56"><span>00:56</span>停车与绕行</button><button type="button" data-second="72"><span>01:12</span>对照签收记录</button></div>
-<p class="video-info">普通话合成旁白 · 中文字幕</p>
+<div class="kicker">教材视频　/　02:17</div>
+<h3>杯子放下了，能签收吗？</h3>
+<p>跟着机械臂取杯，观察小车两次停车绕障。把杯心上移 1 毫米，你会改变签收决定吗？</p>
+<div class="jumps" role="group" aria-label="按时间跳转到视频片段"><button type="button" data-second="0"><span>00:00</span>能否签收</button><button type="button" data-second="19"><span>00:19</span>识别与取杯</button><button type="button" data-second="34"><span>00:34</span>建图与定位</button><button type="button" data-second="45.6"><span>00:46</span>两次停车绕障</button><button type="button" data-second="59.2"><span>00:59</span>定点放杯</button><button type="button" data-second="75"><span>01:15</span>一毫米的差别</button><button type="button" data-second="94.5"><span>01:34</span>回执与返航</button><button type="button" data-second="105.65"><span>01:46</span>示范学习</button><button type="button" data-second="119.8"><span>02:00</span>分层实训</button></div>
+<p class="video-info">普通话合成旁白 · 中文字幕 · 离线仿真</p>
 </div></div>
-<div class="film-links"><a href="textbook.mp4" download="具身智能概论与实践_教材介绍.mp4">下载视频（MP4）↓</a><a href="textbook.srt" download="具身智能概论与实践_字幕.srt">下载字幕（SRT）↓</a></div>
-<details class="film-text"><summary>阅读视频文字稿</summary><p>小车到了送水点，却没人签收。这次配送，算完成了吗？</p><p>《具身智能概论与实践》带你从车轮的转速，一步步追到整车的决策。全书12章，80学时。40学时讲授，40学时实践。每次动手前，先预测结果，再用数据验证。</p><p>先看这组轮速实验，目标是每秒0.5米。只用比例控制，速度停在了目标的一半。加入积分作用后，再看这条曲线。车轮的线速度逐渐接近了目标值。</p><p>接下来，小车要知道自己在哪里。跟着激光雷达的扫描记录，逐格画出地图。重新载入地图，再用距离读数核对位置。</p><p>现在，出发去送水。下方通道临时封闭，小车发现障碍，先停车。它重新规划路线，沿着上方通道绕行。收到签收确认，再返回起点。</p><p>回到开头的问题。如果没有签收记录，小车就要停在原地。到站，只能证明车到了。签收成功、返航停稳，才算完成这次任务。</p><p>学完这本书，试着换一张地图。你能让小车自主配送，还能用记录解释，它为什么这样走吗？</p></details>
+<div class="film-links"><a href="textbook.mp4?v=9536cccce7" download="具身智能概论与实践_教材介绍.mp4">下载视频（MP4）↓</a><a href="textbook.srt?v=9536cccce7" download="具身智能概论与实践_字幕.srt">下载字幕（SRT）↓</a></div>
+<details class="film-text"><summary>阅读视频文字稿</summary><p>水杯已经放下了，为什么还不能签收？把落点挪动 1 毫米，结果就可能改变。翻开《具身智能概论与实践》。我们跟着机器人，把指定的水杯送到指定位置。全书 12 章，讲授和实践各 40 学时。</p><p>先认准杯号，检查图像是否过期。夹爪合上了。抓住了吗？要看到杯子离开桌面，夹爪仍然持杯。把杯子放进车载杯座，确认固定，收回机械臂。</p><p>小车怎么知道自己在哪里？看这组激光测距记录，沿途的墙面逐渐显现。重新载入地图，用四个方向的距离核对起点。</p><p>出发。原定路线走下方通道。前方有障碍，停车。旁边这条路也堵了。两次停车后，小车重新规划，从上方绕行。</p><p>到站停稳，核对工位，确认放杯区空闲。机械臂从杯座取出水杯，移到目标上方。确认杯底得到支撑，再松开夹爪。杯子直立。杯心落在规定的圆内了吗？</p><p>这道题允许杯心偏离目标最多 10 毫米。向右 6 毫米，向上 8 毫米。刚好压线，合格。再向上移 1 毫米。你会签收吗？两个偏差的平方和超过了 100，不能签收。</p><p>放稳了，却没有收到本单回执，怎么办？原地等待，不能重复放杯。收回机械臂，核对回执，再返航停稳。</p><p>再换个条件。如果杯子突然向左移呢？固定回放继续向右。只学过向右的夹爪提前停下。补上向左的示范，这一次它找对了方向。</p><p>专科同学，找出首次出错的记录，换个条件复测。职业本科同学，再设计签收程序，测试临界值。下一杯交给你。你会用哪条记录证明任务完成？</p></details>
 <div class="coursegrid">
 <figure class="book"><img src="cover.png" loading="lazy" alt="《具身智能概论与实践》宣传封面，从轮速反馈到自主配送" width="1024" height="1536"><figcaption>高等技术职业教材 · 宣传封面</figcaption></figure>
 <div class="chapters"><div class="line"><b>五个学习阶段</b><button id="expand" type="button">展开全部章节 ＋</button></div>
-<details><summary><span class="ch">01–02 章</span><b>读懂系统反馈</b><span>讲授 6 · 实践 4</span></summary><div class="more"><div><span>第1章　系统组成与任务反馈</span><small>讲授 3 · 实践 1</small></div><div><span>第2章　传感器测量与状态估计</span><small>讲授 3 · 实践 3</small></div><p>实训成果　画出反馈关系，找出一帧不可信的测量。</p></div></details>
-<details><summary><span class="ch">03–05 章</span><b>控制底盘与机械臂</b><span>讲授 11 · 实践 7</span></summary><div class="more"><div><span>第3章　差速底盘的运动与验证</span><small>讲授 4 · 实践 2</small></div><div><span>第4章　机械臂运动学与示教</span><small>讲授 2 · 实践 2</small></div><div><span>第5章　轮速控制模型与PID设计</span><small>讲授 5 · 实践 3</small></div><p>实训成果　核查示教点，用实测曲线说明调参的代价。</p></div></details>
-<details><summary><span class="ch">06–08 章</span><b>识别异常并联调</b><span>讲授 9 · 实践 9</span></summary><div class="more"><div><span>第6章　停止过程与异常处置</span><small>讲授 3 · 实践 3</small></div><div><span>第7章　感知定位与贝叶斯估计</span><small>讲授 4 · 实践 2</small></div><div><span>第8章　遥控联调与阶段验收</span><small>讲授 2 · 实践 4</small></div><p>实训成果　复盘停车过程，核对车端状态与接收记录。</p></div></details>
+<details><summary><span class="ch">01–02 章</span><b>读懂系统反馈</b><span>讲授 6 · 实践 4</span></summary><div class="more"><div><span>第1章　具身智能与任务反馈</span><small>讲授 3 · 实践 1</small></div><div><span>第2章　多传感器与环境感知</span><small>讲授 3 · 实践 3</small></div><p>实训成果　画出任务反馈图，找出已过期的图像。</p></div></details>
+<details><summary><span class="ch">03–05 章</span><b>控制底盘与机械臂</b><span>讲授 10 · 实践 8</span></summary><div class="more"><div><span>第3章　差速底盘的运动与验证</span><small>讲授 3 · 实践 3</small></div><div><span>第4章　视觉感知与机械臂取放</span><small>讲授 3 · 实践 3</small></div><div><span>第5章　轮速控制与PID调节</span><small>讲授 4 · 实践 2</small></div><p>实训成果　检查抓取和杯座交接，复算落点，比较调参前后的轮速。</p></div></details>
+<details><summary><span class="ch">06–08 章</span><b>识别异常并联调</b><span>讲授 8 · 实践 8</span></summary><div class="more"><div><span>第6章　停止过程与异常处置</span><small>讲授 2 · 实践 2</small></div><div><span>第7章　状态估计与传感器融合</span><small>讲授 3 · 实践 3</small></div><div><span>第8章　机器人软件与联调</span><small>讲授 3 · 实践 3</small></div><p>实训成果　复核停稳反馈与定位可信度，核对多车交接记录。</p></div></details>
 <details><summary><span class="ch">09–10 章</span><b>建图与重新定位</b><span>讲授 8 · 实践 10</span></summary><div class="more"><div><span>第9章　二维激光雷达与SLAM建图</span><small>讲授 4 · 实践 6</small></div><div><span>第10章　已知地图定位与重定位</span><small>讲授 4 · 实践 4</small></div><p>实训成果　独立重载地图，用外部参照检查定位误差。</p></div></details>
-<details><summary><span class="ch">11–12 章</span><b>自主导航与配送</b><span>讲授 6 · 实践 10</span></summary><div class="more"><div><span>第11章　路径规划与导航避障</span><small>讲授 4 · 实践 4</small></div><div><span>第12章　自主配送与整机验收</span><small>讲授 2 · 实践 6</small></div><p>实训成果　换一张地图完成路线规划，区分到站、交接和拒绝执行。</p></div></details>
+<details><summary><span class="ch">11–12 章</span><b>自主导航与取放杯</b><span>讲授 8 · 实践 10</span></summary><div class="more"><div><span>第11章　路径规划与导航避障</span><small>讲授 4 · 实践 4</small></div><div><span>第12章　具身学习与自主取放杯</span><small>讲授 4 · 实践 6</small></div><p>实训成果　对照示范策略，复核绕障、定点放杯、同单回执和返航。</p></div></details>
+
 
 </div></div>
 </div></section>
@@ -98,7 +105,7 @@
 <h2 id="series-title">六本系列教材建设规划</h2>
 <p class="intro">建议围绕现有《具身智能概论与实践》，逐步建设六本系列教材。后续五本拟从运动控制、移动导航和视觉操作，拓展到模仿学习与系统集成。</p>
 <ol class="volumes">
-<li><div class="volume"><b>01</b><span><a href="#course">现有教材 ↑</a></span></div><h3>《具身智能概论与实践》</h3><p>从轮速反馈到自主配送，学会用运行记录判断任务是否完成。</p></li>
+<li><div class="volume"><b>01</b><span><a href="#course">现有教材 ↑</a></span></div><h3>《具身智能概论与实践》</h3><p>从识别水杯到定点交付，用离线记录核对每一步是否完成。</p></li>
 <li><div class="volume"><b>02</b><span>拟建教材</span></div><h3>《具身智能机器人运动控制》</h3><p>调节电机转速，比较负载变化前后的响应速度与跟踪误差。</p></li>
 <li><div class="volume"><b>03</b><span>拟建教材</span></div><h3>《移动机器人定位、建图与自主导航》</h3><p>用激光雷达建图并定位，遇到封闭通道时判断能否绕行。</p></li>
 <li><div class="volume"><b>04</b><span>拟建教材</span></div><h3>《机器人视觉感知与智能操作》</h3><p>通过相机识别物料，引导机械臂取放，核验抓取与放置结果。</p></li>
@@ -108,14 +115,14 @@
 <p class="policy">这一建设方向与教育部提出的专业、课程、教材、教师、实习实训协同改革思路相吻合。参见<a href="https://www.moe.gov.cn/srcsite/A07/zcs_zhgg/202602/t20260212_1428773.html" target="_blank" rel="noopener noreferrer">教育部《关于深化职业教育教学关键要素改革的意见》<span aria-hidden="true"> ↗</span></a>。</p>
 </div></section>
 <section class="wrap section" id="practice">
-<div class="kicker">04　项目实训</div><h2>把一只料盒送到指定工位</h2>
-<p class="intro">基础课从已装载的小车出发。后续课程再补齐识别、抓取、交接和换工位复验，逐步完成整张工单。</p>
+<div class="kicker">04　项目实训</div><h2>把指定水杯放到指定位置</h2>
+<p class="intro">工单 D07 要求将空杯 C01 送至 M03 工位的 P2 区。随书提供 18 种离线工况，分别核验抓取、运输、放置、签收与返航。</p>
 <ol class="flow">
-<li><b>01</b><h3>核对指令</h3><p>两个工位都叫“二号位”，如何澄清目的地？</p></li>
-<li><b>02</b><h3>识别与取放</h3><p>夹爪闭合后，哪条反馈能证明已装车？</p></li>
+<li><b>01</b><h3>核对指令</h3><p>看到两只水杯，如何核对杯号和目标工位？</p></li>
+<li><b>02</b><h3>识别与取放</h3><p>怎样证明杯子已离台、在座固定并且机械臂已收回？</p></li>
 <li><b>03</b><h3>定位与避障</h3><p>原路线被封闭，能否重规划？何时应停下？</p></li>
-<li><b>04</b><h3>交接与确认</h3><p>已到站却没有回执，怎样避免重复交付？</p></li>
-<li><b>05</b><h3>换工位复验</h3><p>料盒移位后，原来的动作策略还有效吗？</p></li>
+<li><b>04</b><h3>放杯与签收</h3><p>杯心偏差合格、杯子直立，却没有本单回执，能否返航？</p></li>
+<li><b>05</b><h3>改变条件复验</h3><p>只改变杯心的纵向偏差，在哪一步必须停止？</p></li>
 </ol>
 <article class="demo">
 <div><div class="kicker">课堂实验　/　一维仿真</div><h3>物料移位后，夹爪该往哪边走？</h3>
@@ -157,7 +164,7 @@ groups.forEach(g=>g.ontoggle=()=>{el('expand').textContent=allOpen()?'收起全�
 
 const movie=document.querySelector('#video video');
 const jumpLinks=[...document.querySelectorAll('#video [data-second]')];
-const cc=[[0.21, "小车到了送水点，却没人签收。"], [3.92, "这次配送，算完成了吗？"], [7.04, "《具身智能概论与实践》"], [9.14, "带你从车轮的转速，一步步追到整车的决策。"], [14.06, "全书12章，80学时。"], [17.02, "40学时讲授，40学时实践。"], [20.55, "每次动手前，先预测结果，再用数据验证。"], [25.81, "先看这组轮速实验，目标是每秒0.5米。"], [30.96, "只用比例控制，速度停在了目标的一半。"], [35.08, "加入积分作用后，再看这条曲线。"], [38.74, "车轮的线速度逐渐接近了目标值。"], [42.86, "接下来，小车要知道自己在哪里。"], [46.58, "跟着激光雷达的扫描记录，逐格画出地图。"], [50.99, "重新载入地图，再用距离读数核对位置。"], [55.7, "现在，出发去送水。"], [58.27, "下方通道临时封闭，小车发现障碍，先停车。"], [63.53, "它重新规划路线，沿着上方通道绕行。"], [67.88, "收到签收确认，再返回起点。"], [71.6, "回到开头的问题。"], [73.5, "如果没有签收记录，小车就要停在原地。"], [77.77, "到站，只能证明车到了。"], [80.47, "签收成功、返航停稳，才算完成这次任务。"], [85.78, "学完这本书，试着换一张地图。"], [89.25, "你能让小车自主配送，"], [91.52, "还能用记录解释，它为什么这样走吗？"]];
+const cc=[[0.24, "水杯已经放下了，为什么还不能签收？"], [3.95, "把落点挪动 1 毫米，结果就可能改变。"], [7.91, "翻开《具身智能概论与实践》。"], [10.39, "我们跟着机器人，把指定的水杯送到指定位置。"], [14.58, "全书 12 章，讲授和实践各 40 学时。"], [18.95, "先认准杯号，检查图像是否过期。"], [22.43, "夹爪合上了。抓住了吗？"], [25.17, "要看到杯子离开桌面，夹爪仍然持杯。"], [28.84, "把杯子放进车载杯座，确认固定，收回机械臂。"], [33.78, "小车怎么知道自己在哪里？"], [36.67, "看这组激光测距记录，沿途的墙面逐渐显现。"], [40.97, "重新载入地图，用四个方向的距离核对起点。"], [45.59, "出发。原定路线走下方通道。"], [49.48, "前方有障碍，停车。旁边这条路也堵了。"], [54.17, "两次停车后，小车重新规划，从上方绕行。"], [59.17, "到站停稳，核对工位，确认放杯区空闲。"], [63.37, "机械臂从杯座取出水杯，移到目标上方。"], [67.31, "确认杯底得到支撑，再松开夹爪。"], [70.72, "杯子直立。杯心落在规定的圆内了吗？"], [74.96, "这道题允许杯心偏离目标最多 10 毫米。"], [78.81, "向右 6 毫米，向上 8 毫米。刚好压线，合格。"], [84.33, "再向上移 1 毫米。你会签收吗？"], [89.18, "两个偏差的平方和超过了 100，不能签收。"], [94.52, "放稳了，却没有收到本单回执，怎么办？"], [98.45, "原地等待，不能重复放杯。"], [101.19, "收回机械臂，核对回执，再返航停稳。"], [105.65, "再换个条件。如果杯子突然向左移呢？"], [109.68, "固定回放继续向右。只学过向右的夹爪提前停下。"], [115.26, "补上向左的示范，这一次它找对了方向。"], [119.75, "专科同学，找出首次出错的记录，换个条件复测。"], [124.85, "职业本科同学，再设计签收程序，测试临界值。"], [129.78, "下一杯交给你。你会用哪条记录证明任务完成？"], [136.1, ""]];
 function syncFilm(){
  const t=movie.currentTime;
  const selected=jumpLinks.filter(b=>+b.dataset.second<=t).pop();
@@ -166,7 +173,10 @@ function syncFilm(){
  el('caption').textContent=movie.ended||!line?'':line[1];
 }
 function playFilm(sec){
- if(typeof sec==='number') movie.currentTime=sec;
+ if(typeof sec==='number'){
+   if(movie.readyState===0)movie.addEventListener('loadedmetadata',()=>{movie.currentTime=sec},{once:true});
+   else movie.currentTime=sec;
+ }
  if(movie.ended)movie.currentTime=0;
  movie.play().catch(()=>{});
 }

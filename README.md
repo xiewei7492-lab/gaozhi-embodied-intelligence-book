@@ -1,6 +1,6 @@
 # 具身智能专业教学体系
 
-[浏览教学网站](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/)　·　[专业基础课](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/#course)　·　[系列教材](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/#series)　·　[物料对位与示范学习实验](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/lab.html)
+[浏览教学网站](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/)　·　[观看教材视频](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/#video)　·　[专业基础课](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/#course)　·　[系列教材](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/#series)　·　[物料对位与示范学习实验](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/lab.html)
 
 以《具身智能概论与实践》为专业基础课，介绍高职专科和职业本科两条培养路径。课程共12章、40次课，讲授与实践各40学时。
 
@@ -9,6 +9,12 @@
 - 在交互实验中预测四种策略的结果，逐拍检查观测与动作，导出本轮 CSV 记录。
 
 方向课程群学时为教学研讨建议。实验只演示一维对位，真实设备的导航、抓取与交付另行验证。
+
+## 《具身智能概论与实践》教材视频说明
+
+[在线观看 1 分 37 秒介绍片](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/#video)　·　[下载视频](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/textbook.mp4)　·　[下载中文字幕](https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/textbook.srt)
+
+从一张送水工单出发，比较比例与比例积分控制的速度响应，跟随激光测距记录建图，再看下方通道封闭时的停车和重新规划。影片用两组随书离线实验记录解释到站、签收与返航的区别。普通话合成旁白，配画面字幕及网页文字稿。
 
 ## 六本系列教材建设规划
 

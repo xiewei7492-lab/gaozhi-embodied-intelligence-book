@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>具身智能专业教学体系｜具身智能概论与实践</title>
-<meta name="description" content="面向高职专科和职业本科，从《具身智能概论与实践》80学时专业基础课出发，了解六本系列教材建设规划、专本培养路径与自主配送实训。">
+<meta name="description" content="面向高职专科和职业本科，从《具身智能概论与实践》80学时专业基础课出发，观看教材介绍视频，了解六本系列教材建设规划、专本培养路径与自主配送实训。">
 <link rel="canonical" href="https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/">
 <meta property="og:title" content="具身智能专业教学体系｜从轮速反馈到自主配送">
 <meta property="og:image" content="https://xiewei7492-lab.github.io/gaozhi-embodied-intelligence-book/cover.png">
@@ -26,7 +26,7 @@
 <div class="kicker">高等职业教育　/　专业建设方案</div>
 <h1>具身智能专业<br><em>教学体系</em></h1>
 <p>从轮速控制到自主配送，以《具身智能概论与实践》为专业基础课，衔接移动导航、视觉操作与示范学习。</p>
-<div class="actions"><a class="btn" href="#path">查看培养路径 <span>↓</span></a><a class="btn secondary" href="lab.html"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M8 4 20 12 8 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>体验交互实验</a></div>
+<div class="actions"><a class="btn" href="#path">查看培养路径 <span>↓</span></a><a class="btn secondary" href="#video" id="watch"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M8 4 20 12 8 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>观看教材视频</a></div>
 </div>
 <figure class="robot">
 <div class="plate">
@@ -66,6 +66,21 @@
 <div class="kicker">02　专业基础课</div>
 <h2>《具身智能概论与实践》</h2>
 <p class="intro">40次课，每次2学时。围绕同一辆小车，逐步解决测量、控制、定位和自主配送问题。</p>
+
+<div id="video" class="film" role="region" aria-label="教材视频说明">
+<div class="cinema">
+<video playsinline controls preload="none" poster="textbook-poster.jpg" width="1600" height="900" aria-label="具身智能概论与实践教材介绍，普通话合成旁白与画面字幕" src="textbook.mp4">浏览器无法播放时，可下载 MP4 观看。</video>
+<p id="caption" aria-hidden="true"></p>
+</div>
+<div class="segments">
+<div class="kicker">教材视频　/　01:37</div>
+<h3>小车到站，算送达了吗？</h3>
+<p>跟着一次送水任务，看随书离线实验如何从轮速控制走到自主配送。</p>
+<div class="jumps" role="group" aria-label="按时间跳转到视频片段"><button type="button" data-second="0"><span>00:00</span>到站算送达吗</button><button type="button" data-second="14"><span>00:14</span>80 学时怎么学</button><button type="button" data-second="26"><span>00:26</span>轮速控制对比</button><button type="button" data-second="43"><span>00:43</span>雷达建图与定位</button><button type="button" data-second="56"><span>00:56</span>停车与绕行</button><button type="button" data-second="72"><span>01:12</span>对照签收记录</button></div>
+<p class="video-info">普通话合成旁白 · 中文字幕</p>
+</div></div>
+<div class="film-links"><a href="textbook.mp4" download="具身智能概论与实践_教材介绍.mp4">下载视频（MP4）↓</a><a href="textbook.srt" download="具身智能概论与实践_字幕.srt">下载字幕（SRT）↓</a></div>
+<details class="film-text"><summary>阅读视频文字稿</summary><p>小车到了送水点，却没人签收。这次配送，算完成了吗？</p><p>《具身智能概论与实践》带你从车轮的转速，一步步追到整车的决策。全书12章，80学时。40学时讲授，40学时实践。每次动手前，先预测结果，再用数据验证。</p><p>先看这组轮速实验，目标是每秒0.5米。只用比例控制，速度停在了目标的一半。加入积分作用后，再看这条曲线。车轮的线速度逐渐接近了目标值。</p><p>接下来，小车要知道自己在哪里。跟着激光雷达的扫描记录，逐格画出地图。重新载入地图，再用距离读数核对位置。</p><p>现在，出发去送水。下方通道临时封闭，小车发现障碍，先停车。它重新规划路线，沿着上方通道绕行。收到签收确认，再返回起点。</p><p>回到开头的问题。如果没有签收记录，小车就要停在原地。到站，只能证明车到了。签收成功、返航停稳，才算完成这次任务。</p><p>学完这本书，试着换一张地图。你能让小车自主配送，还能用记录解释，它为什么这样走吗？</p></details>
 <div class="coursegrid">
 <figure class="book"><img src="cover.png" loading="lazy" alt="《具身智能概论与实践》宣传封面，从轮速反馈到自主配送" width="1024" height="1536"><figcaption>高等技术职业教材 · 宣传封面</figcaption></figure>
 <div class="chapters"><div class="line"><b>五个学习阶段</b><button id="expand" type="button">展开全部章节 ＋</button></div>
@@ -135,8 +150,27 @@ function show(n){
   el('advanced').hidden=!n;
 }
 switches.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.level))));
-const groups=[...document.querySelectorAll('details')];
+const groups=[...document.querySelectorAll('.chapters details')];
 const allOpen=()=>groups.every(g=>g.open);
 el('expand').onclick=()=>{const open=!allOpen();groups.forEach(g=>g.open=open)};
 groups.forEach(g=>g.ontoggle=()=>{el('expand').textContent=allOpen()?'收起全部章节 −':'展开全部章节 ＋'});
+
+const movie=document.querySelector('#video video');
+const jumpLinks=[...document.querySelectorAll('#video [data-second]')];
+const cc=[[0.21, "小车到了送水点，却没人签收。"], [3.92, "这次配送，算完成了吗？"], [7.04, "《具身智能概论与实践》"], [9.14, "带你从车轮的转速，一步步追到整车的决策。"], [14.06, "全书12章，80学时。"], [17.02, "40学时讲授，40学时实践。"], [20.55, "每次动手前，先预测结果，再用数据验证。"], [25.81, "先看这组轮速实验，目标是每秒0.5米。"], [30.96, "只用比例控制，速度停在了目标的一半。"], [35.08, "加入积分作用后，再看这条曲线。"], [38.74, "车轮的线速度逐渐接近了目标值。"], [42.86, "接下来，小车要知道自己在哪里。"], [46.58, "跟着激光雷达的扫描记录，逐格画出地图。"], [50.99, "重新载入地图，再用距离读数核对位置。"], [55.7, "现在，出发去送水。"], [58.27, "下方通道临时封闭，小车发现障碍，先停车。"], [63.53, "它重新规划路线，沿着上方通道绕行。"], [67.88, "收到签收确认，再返回起点。"], [71.6, "回到开头的问题。"], [73.5, "如果没有签收记录，小车就要停在原地。"], [77.77, "到站，只能证明车到了。"], [80.47, "签收成功、返航停稳，才算完成这次任务。"], [85.78, "学完这本书，试着换一张地图。"], [89.25, "你能让小车自主配送，"], [91.52, "还能用记录解释，它为什么这样走吗？"]];
+function syncFilm(){
+ const t=movie.currentTime;
+ const selected=jumpLinks.filter(b=>+b.dataset.second<=t).pop();
+ jumpLinks.forEach(b=>{if(b===selected&&!movie.ended)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+ const line=cc.filter(row=>row[0]<=t).pop();
+ el('caption').textContent=movie.ended||!line?'':line[1];
+}
+function playFilm(sec){
+ if(typeof sec==='number') movie.currentTime=sec;
+ if(movie.ended)movie.currentTime=0;
+ movie.play().catch(()=>{});
+}
+el('watch').addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)playFilm()});
+jumpLinks.forEach(b=>b.addEventListener('click',()=>{playFilm(+b.dataset.second);if(innerWidth<850)movie.scrollIntoView({block:'center'})}));
+['timeupdate','seeked','ended','play'].forEach(evt=>movie.addEventListener(evt,syncFilm));
 </script></body></html>
